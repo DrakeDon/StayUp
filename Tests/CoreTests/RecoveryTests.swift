@@ -24,7 +24,7 @@ final class RecoveryTests: XCTestCase {
         }
     }
 
-    func testOnlyOneEditionCanOwnThePowerFlag() throws {
+    func testOnlyOneControllerCanOwnThePowerFlag() throws {
         let path = marker.path + ".lock"
         defer { try? FileManager.default.removeItem(atPath: path) }
         func control() -> PowerControl {
@@ -35,14 +35,14 @@ final class RecoveryTests: XCTestCase {
             }
         }
         let menu = control()
-        let terminal = control()
+        let secondController = control()
         try menu.apply(awake: true)
-        XCTAssertThrowsError(try terminal.apply(awake: false))
-        XCTAssertThrowsError(try terminal.apply(awake: true))
+        XCTAssertThrowsError(try secondController.apply(awake: false))
+        XCTAssertThrowsError(try secondController.apply(awake: true))
         XCTAssertTrue(flag)
         try menu.apply(awake: false)
-        try terminal.apply(awake: true)
-        try terminal.apply(awake: false)
+        try secondController.apply(awake: true)
+        try secondController.apply(awake: false)
         XCTAssertFalse(flag)
     }
 

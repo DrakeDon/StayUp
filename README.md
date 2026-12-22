@@ -23,16 +23,6 @@ To upgrade, end any active session, quit and rerun the installer. To uninstall, 
 
 **Keep air vents clear.** Don’t carry a running laptop in a closed bag. Heat protection can’t guarantee safe operation in an enclosed space.
 
-## Just one session
-
-Download the StayUp-Terminal artifact from a successful [macOS build](https://github.com/DrakeDon/StayUp/actions/workflows/macos.yml) while signed in to GitHub and unzip the outer archive.
-
-1. Extract **StayUp-Terminal.zip** and double-click **StayUp.command**. No installation is needed.
-2. Press Return for one hour, enter a listed number of minutes, or choose 0 to run until stopped. Enter your Mac administrator password at the standard sudo prompt. Terminal hides the characters as you type.
-3. Keep the Terminal window open. Press **Control-C** to finish early. Closing the window also signals the worker to restore sleep.
-
-You can also run `./StayUp.command 30 --ac-only` for 30 minutes on external power or `./StayUp.command --check` for a read-only power check. A session pauses on serious thermal pressure and at or below 20% battery while unplugged. The worker monitors the Terminal client with a 90-second heartbeat. It exits after the session. No permanent service is installed. If the worker itself is force-killed or the Mac loses power, check the recovery instructions below.
-
 ## Optional developer build with an Apple signing identity
 
 Use Xcode 15 or newer with the macOS SDK, an Apple Development or Developer ID Application signing identity, and access to this repository. In Xcode you can create a development certificate under Settings → Accounts → Manage Certificates.
@@ -50,7 +40,7 @@ If several certificates are available, the script lists the names. Run it again 
 3. Choose a timer and switch on **Keep awake**. The icon changes to a sun while awake or a pause symbol when a guard applies. Subsequent toggles use the approved helper.
 4. Before removing the app, stop the session, turn off launch at login, choose **Remove helper**, then quit.
 
-The separate **StayUp-preview** artifact and plain `scripts/build.sh` show the interface with system controls disabled. The Terminal and Installer downloads have working power controls built in. Update feeds are optional and only configured for developer releases.
+The separate **StayUp-preview** artifact and plain `scripts/build.sh` show the interface with system controls disabled. Use the DMG installer for working power controls. Update feeds are optional and only configured for developer releases.
 
 ## How sleep is restored
 
@@ -58,7 +48,7 @@ The menu bar edition uses a root launch daemon. The package installs it in /Libr
 
 The daemon runs the fixed command `/usr/bin/pmset -a disablesleep 1` and verifies the setting. This affects the **entire Mac**. StayUp refuses to claim an existing override. Avoid using other sleep managers at the same time. The daemon checks safety and expiry once a second during a session. A lost connection releases the override. A frozen client loses its session after 90 seconds without a heartbeat.
 
-Because the setting can persist, the helper writes a recovery marker under `/var/db` before changing it. A restarted menu bar helper retries restoration until it verifies success. Terminal sessions check for a previous Terminal recovery marker on the next run. Both editions share a lock to prevent overlapping writes. If you disable or remove the helper during a session, macOS may prevent recovery. If sleep stays disabled, quit StayUp, check `pmset -g`, and, only if no other tool needs the override, restore normal sleep with `sudo pmset -a disablesleep 0`.
+Because the setting can persist, the helper writes a recovery marker under `/var/db` before changing it. A restarted menu bar helper retries restoration until it verifies success. A system-wide lock prevents overlapping writes. If you disable or remove the helper during a session, macOS may prevent recovery. If sleep stays disabled, quit StayUp, check `pmset -g`, and, only if no other tool needs the override, restore normal sleep with `sudo pmset -a disablesleep 0`.
 
 ## Build the installer
 
@@ -75,7 +65,7 @@ The disk image and its SHA-256 checksum appear in `dist/`.
 
 ## Development
 
-* `scripts/command.sh` builds and smoke-tests the Terminal program. `scripts/installer.sh` builds and inspects the installer and removal package on macOS.
+* `scripts/installer.sh` builds and inspects the installer and removal package on macOS.
 
 * `swift test` runs the portable session, safety and recovery tests. They use simulated writes.
 * `scripts/verify-service.sh` checks the XPC interface, signature requirements, property lists and read-only power data on a Mac.

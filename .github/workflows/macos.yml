@@ -28,12 +28,6 @@ jobs:
         with:
           name: StayUp-preview
           path: StayUp-preview.zip
-      - name: Build the standalone Terminal edition
-        run: scripts/command.sh
-      - uses: actions/upload-artifact@v6
-        with:
-          name: StayUp-Terminal
-          path: dist/StayUp-Terminal.zip
       - name: Build and verify the offline installer
         run: scripts/installer.sh
       - uses: actions/upload-artifact@v6

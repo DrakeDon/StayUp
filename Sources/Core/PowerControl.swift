@@ -23,7 +23,7 @@ final class PowerControl: SleepControl {
         }
     }
 
-    // Both editions compete for the same machine-wide setting. Hold this lock
+    // Sleep control is machine-wide. Hold this lock
     // until verified restoration or process exit, including across write errors.
     private func takeOwnership() throws {
         guard let lockPath, descriptor < 0 else { return }
