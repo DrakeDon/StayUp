@@ -7,6 +7,10 @@ Keep your MacBook awake with the lid closed. Set a timer from the menu bar, paus
 
 **[Download StayUp.dmg](https://github.com/DrakeDon/StayUp/releases/latest/download/StayUp.dmg)** · [Release notes and checksum](https://github.com/DrakeDon/StayUp/releases/latest) · macOS 13 or later · Intel and Apple silicon
 
+## About
+
+StayUp keeps your MacBook awake so an AI agent can keep working on your laptop after you close the lid. It’s also handy for large downloads, long builds, video exports or anything else you want to leave running while you step away.
+
 ## Install
 
 1. Open the disk image and double-click **StayUp.pkg**.
