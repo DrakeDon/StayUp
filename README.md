@@ -2,6 +2,9 @@
 
 Keep your MacBook awake with the lid closed. Set a timer from the menu bar, pause on battery power and let normal sleep resume when the timer ends.
 
+> [!NOTE]
+> StayUp’s code was generated using AI and may contain bugs. Test a short session before relying on it to keep your Mac awake.
+
 **[Download StayUp.dmg](https://github.com/DrakeDon/StayUp/releases/latest/download/StayUp.dmg)** · [Release notes and checksum](https://github.com/DrakeDon/StayUp/releases/latest) · macOS 13 or later · Intel and Apple silicon
 
 ## Install
