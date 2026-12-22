@@ -1,0 +1,22 @@
+StayUp   /   macOS 13+   /   Intel and Apple silicon
+
+INSTALL
+Open StayUp.pkg. Administrator approval installs a system helper that
+changes sleep settings for the entire Mac. The app uses ad hoc signing.
+Apple has not notarized this download. If macOS blocks it, only proceed
+if you trust the source and your Mac's policy allows it. See Apple's guide
+https://support.apple.com/102445
+
+START
+Open StayUp from Applications. Allow its background item if prompted.
+Click the moon in the menu bar, choose a timer and turn on Keep awake.
+Test a short session before relying on it. Keep vents clear and never
+put an awake MacBook in a bag. Avoid other sleep managers during use.
+
+UPDATE OR REMOVE
+Stop the session and quit before installing an update. To uninstall,
+first disable launch at login, stop the session and quit. Run
+Remove-StayUp-Helper.pkg, then move StayUp.app to the Trash.
+
+HELP
+https://github.com/DrakeDon/StayUp/issues

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+[ "$3" = / ] || exit 1
+# Never replace the service while it owns a sleep override.
+if [ -e /var/db/com.drakedon.StayUp.restore ]; then
+    echo "Stop the running StayUp session before installing." >&2
+    exit 1
+fi
+label=com.drakedon.StayUp.InstalledHelper
+if /bin/launchctl print "system/$label" >/dev/null 2>&1; then
+    /bin/launchctl bootout "system/$label"
+fi

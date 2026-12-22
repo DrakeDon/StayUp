@@ -1,0 +1,25 @@
+name: Installer DMG
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: swift test
+      - run: scripts/verify-service.sh
+      - run: scripts/installer.sh
+      - run: scripts/dmg.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StayUp-DMG
+          path: |
+            dist/StayUp.dmg
+            dist/SHA256SUMS.txt

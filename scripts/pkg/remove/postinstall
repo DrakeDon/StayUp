@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+[ "$3" = / ] || exit 1
+label=com.drakedon.StayUp.InstalledHelper
+if [ -e /var/db/com.drakedon.StayUp.restore ]; then
+    echo "Stop StayUp before removing the helper." >&2
+    exit 1
+fi
+if /bin/launchctl print "system/$label" >/dev/null 2>&1; then
+    /bin/launchctl bootout "system/$label"
+fi
+/bin/rm -f "/Library/LaunchDaemons/$label.plist" \
+    "/Library/PrivilegedHelperTools/$label" \
+    /Library/PrivilegedHelperTools/com.drakedon.StayUp.identities
+/usr/sbin/pkgutil --forget com.drakedon.StayUp.installer >/dev/null 2>&1 || true

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+[ "$3" = / ] || exit 1
+label=com.drakedon.StayUp.InstalledHelper
+jobs="/Library/LaunchDaemons/$label.plist"
+helper="/Library/PrivilegedHelperTools/$label"
+pins="/Library/PrivilegedHelperTools/com.drakedon.StayUp.identities"
+/usr/sbin/chown root:wheel "$jobs" "$helper" "$pins"
+/bin/chmod 644 "$jobs" "$pins"
+/bin/chmod 755 "$helper"
+/bin/launchctl bootstrap system "$jobs"

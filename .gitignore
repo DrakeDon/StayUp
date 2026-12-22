@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+.DS_Store
+dist/
+*.xcuserstate
+*.p12
+*.p8
+*.key
+.env*
+/StayUp-*.png
+/StayUp-preview.zip

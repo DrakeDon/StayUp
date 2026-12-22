@@ -1,0 +1,42 @@
+name: macOS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - run: swift test
+      - run: scripts/verify-service.sh
+      - name: Build and verify application
+        run: scripts/build.sh
+        env:
+          ARCHS: arm64 x86_64
+      - name: Exercise the native panel with simulated data
+        run: |
+          for state in active paused setup; do
+            dist/StayUp.app/Contents/MacOS/StayUp --render-preview "$state"
+          done
+          ditto -c -k --keepParent dist/StayUp.app StayUp-preview.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StayUp-panel
+          path: StayUp-*.png
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StayUp-preview
+          path: StayUp-preview.zip
+      - name: Build the standalone Terminal edition
+        run: scripts/command.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StayUp-Terminal
+          path: dist/StayUp-Terminal.zip
+      - name: Build and verify the offline installer
+        run: scripts/installer.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: StayUp-Installer
+          path: dist/*.pkg
