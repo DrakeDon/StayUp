@@ -23,25 +23,6 @@ To upgrade, end any active session, quit and rerun the installer. To uninstall, 
 
 **Keep air vents clear.** Don’t carry a running laptop in a closed bag. Heat protection can’t guarantee safe operation in an enclosed space.
 
-## Optional developer build with an Apple signing identity
-
-Use Xcode 15 or newer with the macOS SDK, an Apple Development or Developer ID Application signing identity, and access to this repository. In Xcode you can create a development certificate under Settings → Accounts → Manage Certificates.
-
-```sh
-git clone https://github.com/DrakeDon/StayUp.git
-cd StayUp
-scripts/local.sh
-```
-
-If several certificates are available, the script lists the names. Run it again with `SIGN_IDENTITY="the full certificate name" scripts/local.sh`. Your keys stay in your login keychain. The build downloads Sparkle, verifies its pinned SHA-256 checksum, and signs the helper and app with the same team.
-
-1. Move `dist/StayUp.app` into **Applications** before opening it. Leave it there while the helper is registered.
-2. Click the moon in the menu bar, select **Enable helper**, and approve the background item in System Settings → General → Login Items. macOS may request administrator approval.
-3. Choose a timer and switch on **Keep awake**. The icon changes to a sun while awake or a pause symbol when a guard applies. Subsequent toggles use the approved helper.
-4. Before removing the app, stop the session, turn off launch at login, choose **Remove helper**, then quit.
-
-The separate **StayUp-preview** artifact and plain `scripts/build.sh` show the interface with system controls disabled. Use the DMG installer for working power controls. Update feeds are optional and only configured for developer releases.
-
 ## How sleep is restored
 
 The menu bar edition uses a root launch daemon. The package installs it in /Library/PrivilegedHelperTools with a launchd job and a root-owned list of the two builds’ code hashes. XPC checks the exact app and helper identities for both architectures. The developer build uses `SMAppService` and checks the signing team and bundle identifiers instead. The active console user can start one session. Only the connection that started it may renew, change, or stop it. The helper accepts a small, typed set of requests. It never accepts executable paths or command arguments from the app.
