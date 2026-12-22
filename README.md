@@ -50,18 +50,6 @@ The daemon runs the fixed command `/usr/bin/pmset -a disablesleep 1` and verifie
 
 Because the setting can persist, the helper writes a recovery marker under `/var/db` before changing it. A restarted menu bar helper retries restoration until it verifies success. A system-wide lock prevents overlapping writes. If you disable or remove the helper during a session, macOS may prevent recovery. If sleep stays disabled, quit StayUp, check `pmset -g`, and, only if no other tool needs the override, restore normal sleep with `sudo pmset -a disablesleep 0`.
 
-## Build the installer
-
-On macOS with Xcode 15 or newer, run these commands from the repository root. No Apple developer certificate is needed.
-
-```sh
-swift test
-scripts/verify-service.sh
-scripts/installer.sh
-scripts/dmg.sh
-```
-
-The disk image and its SHA-256 checksum appear in `dist/`.
 
 ## Development
 
