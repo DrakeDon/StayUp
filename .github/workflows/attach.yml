@@ -1,0 +1,20 @@
+name: Attach verified 0.1.0 disk image
+on:
+  push:
+    branches: [assets/v0.1.0]
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'c6d93a9bb179b72411c4716f2dd71dfc884e7aef449153cffd69e115f5a68d21  StayUp.dmg' | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          test "$(gh api repos/DrakeDon/StayUp/releases/493567596 --jq 'select(.draft and .tag_name=="v0.1.0") | .id')" = 493567596
+          gh release upload v0.1.0 StayUp.dmg SHA256SUMS.txt
